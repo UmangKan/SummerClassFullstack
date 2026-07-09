@@ -11,7 +11,7 @@ services:
     image: mongo-express
     container_name: mongo-express
     ports:
-      - 8081:8081
+      - 8083:8081
     environment:
       ME_CONFIG_MONGODB_SERVER: mongo
       ME_CONFIG_MONGODB_PORT: 27017

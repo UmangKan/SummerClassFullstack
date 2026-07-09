@@ -1,13 +1,15 @@
+require('dotenv').config();
 const express = require('express');
 const app = express();
-const port = 3000;
+const bcrypt = require('bcryptjs');
+const port = process.env.PORT || 3000;
 
 // Middleware to parse JSON request bodies
 app.use(express.json());
 
 const mongoose = require('mongoose');
-mongoose.connect('mongodb://localhost:27017/professionalsDB')
-.then(() => console.log('Connected to MongoDB'))
+mongoose.connect(process.env.MONGO_URI)
+.then(() => console.log('Connected to MongoDD'))
 .catch((err) => console.error('Error connecting to MongoDB:', err));
 //import routes
 const professionalsRoutes = require('./routes/professionalsRoutes');
@@ -25,3 +27,6 @@ app.get('/api/professionals', (req, res) => {
 app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);
 });
+
+const authController = require('./controllers/authController');
+app.post('/api/auth/register', authController.register);
