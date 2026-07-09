@@ -30,3 +30,14 @@ app.listen(port, () => {
 
 const authController = require('./controllers/authController');
 app.post('/api/auth/register', authController.register);
+
+
+app.post('/api/auth/login', authController.login);
+
+const protect = require('./middleware/authMiddleware');
+app.get('/api/professionals', (req, res) => {
+  res.status(200).json(professionals);
+});
+
+app.post('/api/professionals', protect, (req, res) => {
+  console.log(`Action performed by user with ID: ${req.user.id} and email: ${req.user.email}`);
