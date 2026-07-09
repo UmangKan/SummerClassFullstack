@@ -41,3 +41,5 @@ app.get('/api/professionals', (req, res) => {
 
 app.post('/api/professionals', protect, (req, res) => {
   console.log(`Action performed by user with ID: ${req.user.id} and email: ${req.user.email}`);
+  res.status(201).json({ message: 'Professional created successfully' });
+});
